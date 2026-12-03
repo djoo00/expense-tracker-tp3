@@ -21,6 +21,19 @@ def show_total():
     print(f"Total: {total:.2f}")
 
 
+def delete_expense():
+    if len(expenses) == 0:
+        print("No expenses to delete.")
+        return
+    show_expenses()
+    number = input("Number of the expense to delete: ")
+    if not number.isdigit() or not 1 <= int(number) <= len(expenses):
+        print("Invalid number.")
+        return
+    removed = expenses.pop(int(number) - 1)
+    print(f"{removed['name']} deleted.")
+
+
 def show_average():
     if len(expenses) == 0:
         print("No expenses: average is 0.00")
@@ -36,7 +49,8 @@ def main():
         print("2. View expenses")
         print("3. Show total")
         print("4. Exit")
-        print("5. Show average")
+        print("5. Delete an expense")
+        print("6. Show average")
 
         choice = input("Choose an option: ")
         if choice == "1":
@@ -49,6 +63,8 @@ def main():
             print("Goodbye!")
             break
         elif choice == "5":
+            delete_expense()
+        elif choice == "6":
             show_average()
         else:
             print("Invalid option.")
