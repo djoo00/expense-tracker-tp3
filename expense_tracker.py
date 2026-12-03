@@ -21,6 +21,14 @@ def show_total():
     print(f"Total: {total:.2f}")
 
 
+def show_average():
+    if len(expenses) == 0:
+        print("No expenses: average is 0.00")
+        return
+    average = sum(e["amount"] for e in expenses) / len(expenses)
+    print(f"Average: {average:.2f}")
+
+
 def main():
     while True:
         print("\n===== EXPENSE TRACKER =====")
@@ -28,6 +36,7 @@ def main():
         print("2. View expenses")
         print("3. Show total")
         print("4. Exit")
+        print("5. Show average")
 
         choice = input("Choose an option: ")
         if choice == "1":
@@ -39,6 +48,8 @@ def main():
         elif choice == "4":
             print("Goodbye!")
             break
+        elif choice == "5":
+            show_average()
         else:
             print("Invalid option.")
 
